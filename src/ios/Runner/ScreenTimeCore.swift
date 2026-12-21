@@ -10,7 +10,7 @@ import ManagedSettings
 /// iOS can shield whole apps / categories / web domains only; it cannot see
 /// inside other apps, so there is no Reels/Shorts/DM blocking here.
 enum FGCore {
-    static let appGroup = "group.com.focusguard.focusguard"
+    static let appGroup = "group.com.feedlull.app"
     static let selectionPkg = "ios.selection"
     static var defaults: UserDefaults { UserDefaults(suiteName: appGroup) ?? .standard }
     static let store = ManagedSettingsStore()
@@ -103,7 +103,7 @@ enum FGCore {
             store.shield.applicationCategories = nil
             store.shield.webDomains = nil
         }
-        // While locked, apps (FocusGuard included) can't be deleted.
+        // While locked, apps (Feedlull included) can't be deleted.
         store.application.denyAppRemoval = isLocked(now) ? true : nil
     }
 

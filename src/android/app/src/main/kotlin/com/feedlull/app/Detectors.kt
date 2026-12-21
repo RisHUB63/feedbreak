@@ -1,4 +1,4 @@
-package com.focusguard.focusguard
+package com.feedlull.app
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
@@ -8,7 +8,7 @@ sealed class Escape {
     /** Tap a view (e.g. the app's own Home tab) and stay in the app. */
     data class Tap(val node: AccessibilityNodeInfo) : Escape()
     object Back : Escape()
-    /** Leave the app: phone home screen + FocusGuard block screen. */
+    /** Leave the app: phone home screen + Feedlull block screen. */
     object Leave : Escape()
 }
 

@@ -1,4 +1,4 @@
-package com.focusguard.focusguard
+package com.feedlull.app
 
 import android.content.ComponentName
 import android.content.Intent
@@ -14,7 +14,7 @@ import org.json.JSONObject
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "focusguard/native")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "feedlull/native")
             .setMethodCallHandler { call, result ->
                 val store = Store(this)
                 when (call.method) {

@@ -29,7 +29,7 @@ class AccessibilityDisclosure extends StatelessWidget {
               Text('Accessibility permission', style: t.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 16),
               Text(
-                'FocusGuard uses Android’s Accessibility service to block the apps and '
+                'Feedlull uses Android’s Accessibility service to block the apps and '
                 'sections you choose, such as Instagram Reels or YouTube Shorts.',
                 style: t.bodyLarge,
               ),
@@ -38,14 +38,14 @@ class AccessibilityDisclosure extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 'Only which app is open and which screen or tab of it is showing (for '
-                'example, the “Reels” tab), for the apps you add to FocusGuard.',
+                'example, the “Reels” tab), for the apps you add to Feedlull.',
                 style: t.bodyMedium,
               ),
               const SizedBox(height: 16),
               Text('What it does with it', style: t.titleMedium),
               const SizedBox(height: 6),
               Text(
-                'When a blocked app or section opens, FocusGuard takes you back to the '
+                'When a blocked app or section opens, Feedlull takes you back to the '
                 'app’s Home tab, or closes the app, and shows a “blocked” screen. '
                 'It can also press buttons in that app to do so.',
                 style: t.bodyMedium,
@@ -54,14 +54,14 @@ class AccessibilityDisclosure extends StatelessWidget {
               Text('What it never does', style: t.titleMedium),
               const SizedBox(height: 6),
               Text(
-                'FocusGuard does not read, record, store or send your messages, '
+                'Feedlull does not read, record, store or send your messages, '
                 'passwords, posts or any other content. Nothing leaves your phone; '
                 'there is no account and no server.',
                 style: t.bodyMedium,
               ),
               const SizedBox(height: 16),
               Text(
-                'After you agree, Android will ask you to switch FocusGuard on in '
+                'After you agree, Android will ask you to switch Feedlull on in '
                 'Accessibility settings. You can switch it off there at any time.',
                 style: t.bodyMedium?.copyWith(color: c.onSurfaceVariant),
               ),

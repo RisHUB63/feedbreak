@@ -1,4 +1,4 @@
-# Adds FocusGuard's native Screen Time code and the FocusMonitor
+# Adds Feedlull's native Screen Time code and the FocusMonitor
 # (DeviceActivity monitor) extension to the Flutter-generated Xcode project.
 # Safe to run more than once. Usage: ruby add_ios_targets.rb <path/to/ios>
 require 'xcodeproj'
@@ -6,7 +6,7 @@ require 'xcodeproj'
 ios = ARGV[0] || 'ios'
 project = Xcodeproj::Project.open(File.join(ios, 'Runner.xcodeproj'))
 runner = project.targets.find { |t| t.name == 'Runner' }
-bundle_id = 'com.focusguard.focusguard'
+bundle_id = 'com.feedlull.app'
 
 runner_group = project.main_group['Runner']
 def add_file(group, path)
@@ -14,7 +14,7 @@ def add_file(group, path)
 end
 
 # 1. Native sources in the Runner target
-%w[FocusGuardPlugin.swift ScreenTimeCore.swift].each do |name|
+%w[FeedlullPlugin.swift ScreenTimeCore.swift].each do |name|
   ref = add_file(runner_group, name)
   runner.add_file_references([ref]) unless runner.source_build_phase.files_references.include?(ref)
 end
@@ -23,6 +23,7 @@ add_file(runner_group, 'Runner.entitlements')
 # 2. Build settings: iOS 16 (FamilyControls .individual) + entitlements
 project.build_configurations.each { |c| c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0' }
 runner.build_configurations.each do |c|
+  c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = bundle_id
   c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
   c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'Runner/Runner.entitlements'
 end
@@ -69,4 +70,4 @@ end
 
 
 project.save
-puts 'FocusGuard iOS targets ready'
+puts 'Feedlull iOS targets ready'

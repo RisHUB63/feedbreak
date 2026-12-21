@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focusguard/models.dart';
+import 'package:feedlull/models.dart';
 
 void main() {
   test('Block JSON round-trips', () {

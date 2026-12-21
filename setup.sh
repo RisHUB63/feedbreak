@@ -7,15 +7,16 @@ set -euo pipefail
 cd "$(dirname "$0")"
 command -v flutter >/dev/null || { echo "Install Flutter first: https://docs.flutter.dev/get-started/install"; exit 1; }
 
-[ -d app ] || flutter create --org com.focusguard --project-name focusguard --platforms=android,ios app
-[ -d app/ios ] || (cd app && flutter create --org com.focusguard --project-name focusguard --platforms=ios .)
+[ -d app ] || flutter create --org com.feedlull --project-name feedlull --platforms=android,ios app
+[ -d app/ios ] || (cd app && flutter create --org com.feedlull --project-name feedlull --platforms=ios .)
 rm -f app/test/widget_test.dart
 cp -R src/. app/
 python3 tools/patch_android_signing.py app/android/app/build.gradle.kts
+rm -rf app/android/app/src/main/kotlin/com/feedlull/feedlull   # generated MainActivity; ours is in .../feedlull/app
 
 if [ "$(uname)" = Darwin ] && [ -d app/ios ]; then
   GEM_HOME="$(ruby -e 'print Gem.user_dir')" ruby -I"$(ruby -e 'print Gem.user_dir')" app/ios/add_ios_targets.rb app/ios
-  /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName FocusGuard" app/ios/Runner/Info.plist
+  /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Feedlull" app/ios/Runner/Info.plist
 fi
 
 cd app

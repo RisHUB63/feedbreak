@@ -3,11 +3,11 @@ import Flutter
 import SwiftUI
 import UIKit
 
-/// Implements the same "focusguard/native" channel as Android's MainActivity.
-final class FocusGuardPlugin: NSObject, FlutterPlugin {
+/// Implements the same "feedlull/native" channel as Android's MainActivity.
+final class FeedlullPlugin: NSObject, FlutterPlugin {
     static func register(with registrar: FlutterPluginRegistrar) {
-        let channel = FlutterMethodChannel(name: "focusguard/native", binaryMessenger: registrar.messenger())
-        registrar.addMethodCallDelegate(FocusGuardPlugin(), channel: channel)
+        let channel = FlutterMethodChannel(name: "feedlull/native", binaryMessenger: registrar.messenger())
+        registrar.addMethodCallDelegate(FeedlullPlugin(), channel: channel)
     }
 
     func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {

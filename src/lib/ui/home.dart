@@ -79,8 +79,8 @@ class Home extends StatelessWidget {
   Future<void> _lock(BuildContext context) async {
     final d = await showDurationSheet(
       context,
-      title: 'Lock FocusGuard',
-      subtitle: "While locked, FocusGuard won't open and nothing can be turned off.",
+      title: 'Lock Feedlull',
+      subtitle: "While locked, Feedlull won't open and nothing can be turned off.",
       options: const {
         '30 min': Duration(minutes: 30),
         '1 hour': Duration(hours: 1),
@@ -131,10 +131,10 @@ class Home extends StatelessWidget {
     final others = state.blocks.where((b) => b.pkg != iosSelectionPkg && !catalog.any((a) => a.pkg == b.pkg)).toList();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('FocusGuard', style: TextStyle(fontWeight: FontWeight.w700)),
+        title: const Text('Feedlull', style: TextStyle(fontWeight: FontWeight.w700)),
         actions: [
           IconButton(
-            tooltip: 'Lock FocusGuard',
+            tooltip: 'Lock Feedlull',
             icon: const Icon(Icons.lock_outline),
             onPressed: () => _lock(context),
           ),
@@ -464,7 +464,7 @@ class _PrivacyNote extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(28, 20, 28, 0),
         child: Text(
-          'Everything stays on this phone. FocusGuard never reads your messages and has no account or servers.',
+          'Everything stays on this phone. Feedlull never reads your messages and has no account or servers.',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),

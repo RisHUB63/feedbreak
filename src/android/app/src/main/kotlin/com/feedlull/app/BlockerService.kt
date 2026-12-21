@@ -1,4 +1,4 @@
-package com.focusguard.focusguard
+package com.feedlull.app
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
@@ -109,7 +109,7 @@ class BlockerService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val now = lastEvalAt
 
         if (store.lock.isActive() && (pkg in settingsPkgs || pkg == launcherPkg)) {
-            guardFocusGuard(pkg)
+            guardFeedlull(pkg)
             return
         }
 
@@ -175,19 +175,19 @@ class BlockerService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             }
         }
         lastEscape = b.id to now
-        toast("$name blocked by FocusGuard")
+        toast("$name blocked by Feedlull")
         // Verify a moment later; act() escalates if the section is still there.
         handler.postDelayed({ evaluate(b.pkg) }, 900)
     }
 
     /**
      * While locked, keep the user off pages that could disable or remove
-     * FocusGuard: its App info, its Accessibility toggle, uninstall dialogs,
+     * Feedlull: its App info, its Accessibility toggle, uninstall dialogs,
      * and the launcher's "Uninstall / App info" pop-up.
      */
-    private fun guardFocusGuard(pkg: String) {
+    private fun guardFeedlull(pkg: String) {
         val root = rootFor(pkg) ?: return
-        if (root.findAccessibilityNodeInfosByText("FocusGuard").none { Detectors.visible(it) }) return
+        if (root.findAccessibilityNodeInfosByText("Feedlull").none { Detectors.visible(it) }) return
         // Our own Accessibility page shows our description text, in any language.
         val ourServicePage = root.findAccessibilityNodeInfosByText(getString(R.string.accessibility_description).take(40))
             .any { Detectors.visible(it) }
@@ -197,12 +197,12 @@ class BlockerService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val now = System.currentTimeMillis()
         if (now - lastActionAt < 800) return
         lastActionAt = now
-        Log.w(TAG, "guard: blocked FocusGuard settings in $pkg")
+        Log.w(TAG, "guard: blocked Feedlull settings in $pkg")
         if (pkg == launcherPkg) {
             performGlobalAction(GLOBAL_ACTION_BACK)
-            toast("FocusGuard is locked")
+            toast("Feedlull is locked")
         } else {
-            leave("FocusGuard is locked", "Its settings unlock when the lock ends.")
+            leave("Feedlull is locked", "Its settings unlock when the lock ends.")
         }
     }
 

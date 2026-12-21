@@ -94,8 +94,8 @@ class _OnboardingState extends State<Onboarding> {
         const SizedBox(height: 12),
         Text(
           ios
-              ? 'FocusGuard uses Apple Screen Time to shield the apps you choose.'
-              : 'FocusGuard uses the Accessibility permission to see which app and screen '
+              ? 'Feedlull uses Apple Screen Time to shield the apps you choose.'
+              : 'Feedlull uses the Accessibility permission to see which app and screen '
                   'is open (for example the Reels tab), so it can take you out of it.',
           style: t.bodyLarge,
         ),
@@ -105,7 +105,7 @@ class _OnboardingState extends State<Onboarding> {
         const _Point(Icons.phonelink_lock_outlined, 'Nothing leaves your phone', 'No account, no servers, no ads'),
         if (!ios)
           const _Point(Icons.touch_app_outlined, 'In Settings',
-              'Tap Downloaded apps (or Installed apps) → FocusGuard → turn it on'),
+              'Tap Downloaded apps (or Installed apps) → Feedlull → turn it on'),
         const Spacer(),
         SizedBox(
           width: double.infinity,

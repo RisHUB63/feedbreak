@@ -1,4 +1,4 @@
-package com.focusguard.focusguard
+package com.feedlull.app
 
 import android.app.Activity
 import android.content.Intent

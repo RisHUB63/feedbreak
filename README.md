@@ -1,4 +1,4 @@
-# FocusGuard
+# Feedlull
 
 Block the scroll, keep the app. Turn off Instagram Reels / Explore / DMs, YouTube Shorts, Facebook Feed / Reels, or any whole app — always, on a schedule, or only during focus sessions — and lock it so you can't undo it in a weak moment.
 
@@ -14,18 +14,18 @@ Market research and positioning: [docs/market-research.md](docs/market-research.
 | YouTube Shorts (tab, Home shelf, links; never the mini player) | ✅ | ❌ |
 | Facebook Feed, Reels & full-screen videos | ✅ | ❌ |
 | When: Always · Schedule (days + times, overnight) · Focus sessions | ✅ | ✅ |
-| Lock (can't open FocusGuard or weaken blocks until the timer ends) | ✅ also guards FocusGuard's App info, Accessibility toggle and launcher Uninstall | ✅ also turns on "deny app removal" |
+| Lock (can't open Feedlull or weaken blocks until the timer ends) | ✅ also guards Feedlull's App info, Accessibility toggle and launcher Uninstall | ✅ also turns on "deny app removal" |
 | "Distractions blocked today" counter | ✅ | — |
 
-How a section is blocked on Android: FocusGuard taps the app's own Home tab (Reels tab, Explore, DMs, Shorts tab) or presses Back (a reel opened from the feed, a Short from the Home shelf), so you stay in the app. If that does not work within a second, it sends you to the home screen with a calm block page.
+How a section is blocked on Android: Feedlull taps the app's own Home tab (Reels tab, Explore, DMs, Shorts tab) or presses Back (a reel opened from the feed, a Short from the Home shelf), so you stay in the app. If that does not work within a second, it sends you to the home screen with a calm block page.
 
 ## Screenshots
 
-| Onboarding | Home | Locked | Blocked app | iPhone |
-|---|---|---|---|---|
-| <img src="docs/screenshots/1-onboarding.png" width="160"> | <img src="docs/screenshots/2-home.png" width="160"> | <img src="docs/screenshots/3-lock.png" width="160"> | <img src="docs/screenshots/4-block-screen.png" width="160"> | <img src="docs/screenshots/5-ios-home.png" width="160"> |
+| iPhone |
+|---|
+| <img src="docs/screenshots/5-ios-home.png" width="200"> |
 
-Store assets (Google Play icon and feature graphic) are in `docs/store/`; `python3 tools/make_icons.py` regenerates them and the Android/iOS app icons.
+Android screenshots are being retaken after the rename to Feedlull (see `docs/play-store/PUBLISHING.md`). Store assets (Google Play icon and feature graphic) are in `docs/store/`; `python3 tools/make_icons.py` regenerates them and the Android/iOS app icons.
 
 ## Publish to Google Play
 
@@ -41,8 +41,8 @@ cd app && flutter build ios --simulator
 
 All code lives in `src/` (`lib/` Flutter UI, `android/` Kotlin engine, `ios/` Swift Screen Time layer); `app/` is generated.
 
-- **Android:** after install, open FocusGuard → *Open Settings* → Downloaded apps → FocusGuard → On. Sideloaded on Android 13+? App info → ⋮ → *Allow restricted settings* first.
-- **iOS device builds** need a paid Apple developer team, the *Family Controls* capability (Apple must approve it for App Store distribution), and App Group `group.com.focusguard.focusguard` on both the app and the `FocusMonitor` extension.
+- **Android:** after install, open Feedlull → *Open Settings* → Downloaded apps → Feedlull → On. Sideloaded on Android 13+? App info → ⋮ → *Allow restricted settings* first.
+- **iOS device builds** need a paid Apple developer team, the *Family Controls* capability (Apple must approve it for App Store distribution), and App Group `group.com.feedlull.app` on both the app and the `FocusMonitor` extension.
 
 ## Tested on a real phone (vivo/iQOO, Android 14, Instagram 459, YouTube 21.49, Facebook 591)
 
@@ -62,15 +62,15 @@ All code lives in `src/` (`lib/` Flutter UI, `android/` Kotlin engine, `ios/` Sw
 | Focus-only block: off without a session, on during, off after it ends | ✅ |
 | Schedule block: inside the window / window starting later | ✅ blocked / allowed |
 | Lock: app shows only the countdown | ✅ |
-| Lock: FocusGuard App info, its Accessibility toggle, launcher long-press | ✅ all blocked |
+| Lock: Feedlull App info, its Accessibility toggle, launcher long-press | ✅ all blocked |
 | Unit tests (models, formatting, state parsing) | ✅ 4/4 |
 | iOS: build with extension, onboarding, Screen Time permission sheet, home | ✅ in the iOS 27 simulator |
 
-**Battery / size (release build):** 0.53 s CPU during 20 s of heavy Instagram feed scrolling (≈2% of what Instagram itself used), 0 ms while idle, ~8 MB RAM. FocusGuard only receives events from apps that have a block, collapses event floods to ≤2 checks/second (new screens are checked at once), and never polls. APK: 17 MB (arm64 split); Play delivers per-device bundles.
+**Battery / size (release build):** 0.53 s CPU during 20 s of heavy Instagram feed scrolling (≈2% of what Instagram itself used), 0 ms while idle, ~8 MB RAM. Feedlull only receives events from apps that have a block, collapses event floods to ≤2 checks/second (new screens are checked at once), and never polls. APK: 17 MB (arm64 split); Play delivers per-device bundles.
 
 ## Known limits
 
-- Section detection depends on Instagram/YouTube/Facebook screen ids and English labels; app updates can break it. `Detectors.kt` notes how to re-map with the debug dump (`adb shell am broadcast -a com.focusguard.DUMP`, debug builds only).
+- Section detection depends on Instagram/YouTube/Facebook screen ids and English labels; app updates can break it. `Detectors.kt` notes how to re-map with the debug dump (`adb shell am broadcast -a com.feedlull.DUMP`, debug builds only).
 - Not yet verified: DM *conversations* opened from notifications (I did not open private chats), the YouTube Shorts mini player (couldn't reproduce; handled by leaving the app), non-English app languages (fall back to Back / leaving the app), reboot.
 - The lock can still be bypassed by booting into safe mode or via a computer (adb). It survives app restarts and clock changes.
 - iOS can only block whole apps (Apple limitation); the iOS flow past the passcode-protected Screen Time sheet needs a real iPhone.

@@ -5,8 +5,10 @@ If key.properties is missing, release builds fall back to the debug key."""
 import re, sys
 p = sys.argv[1] if len(sys.argv) > 1 else "app/android/app/build.gradle.kts"
 s = open(p).read()
+# The app id is com.feedlull.app (flutter create makes com.feedlull.feedlull).
+s = s.replace("com.feedlull.feedlull", "com.feedlull.app")
 if "keystoreProperties" in s:
-    print("signing already patched"); sys.exit(0)
+    open(p, "w").write(s); print("signing already patched"); sys.exit(0)
 
 header = '''import java.util.Properties
 

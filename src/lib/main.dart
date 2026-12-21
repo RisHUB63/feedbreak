@@ -8,7 +8,7 @@ import 'ui/home.dart';
 import 'ui/locked_view.dart';
 import 'ui/onboarding.dart';
 
-void main() => runApp(const FocusGuardApp());
+void main() => runApp(const FeedlullApp());
 
 const seed = Color(0xFF0D9488); // teal
 
@@ -30,12 +30,12 @@ ThemeData _theme(Brightness b) {
   );
 }
 
-class FocusGuardApp extends StatelessWidget {
-  const FocusGuardApp({super.key});
+class FeedlullApp extends StatelessWidget {
+  const FeedlullApp({super.key});
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'FocusGuard',
+        title: 'Feedlull',
         debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),

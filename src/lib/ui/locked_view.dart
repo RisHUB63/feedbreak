@@ -31,7 +31,7 @@ class LockedView extends StatelessWidget {
                   style: t.displayMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
               const SizedBox(height: 12),
               Text(
-                "FocusGuard can't be changed until the timer ends.\nYour blocks keep working.",
+                "Feedlull can't be changed until the timer ends.\nYour blocks keep working.",
                 textAlign: TextAlign.center,
                 style: t.bodyLarge?.copyWith(color: c.onSurfaceVariant),
               ),
