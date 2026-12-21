@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models.dart';
 import '../native.dart';
+import 'disclosure.dart';
 
 /// Two steps: what it does, then the one permission it needs.
 class Onboarding extends StatefulWidget {
@@ -30,7 +31,20 @@ class _OnboardingState extends State<Onboarding> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-          child: _step == 0 ? _intro(context) : _permission(context),
+          child: _step == 0
+              ? _intro(context)
+              : widget.state.isIOS
+                  ? _permission(context)
+                  : AccessibilityDisclosure(
+                      onAgree: () async {
+                        if (widget.state.serviceOn) {
+                          await widget.onDone();
+                        } else {
+                          await Native.openAccessibilitySettings();
+                        }
+                      },
+                      onDecline: widget.onDone,
+                    ),
         ),
       ),
     );

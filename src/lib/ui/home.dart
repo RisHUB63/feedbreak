@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../models.dart';
 import '../native.dart';
 import 'app_picker.dart';
+import 'disclosure.dart';
 import 'sheets.dart';
 
 const iosSelectionPkg = 'ios.selection';
@@ -195,8 +196,8 @@ class _ServiceOffCard extends StatelessWidget {
         contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
         leading: Icon(Icons.warning_amber_rounded, color: c.onErrorContainer),
         title: Text('Protection is off', style: TextStyle(color: c.onErrorContainer, fontWeight: FontWeight.w600)),
-        subtitle: Text('Turn on FocusGuard in Accessibility settings.', style: TextStyle(color: c.onErrorContainer)),
-        trailing: FilledButton(onPressed: Native.openAccessibilitySettings, child: const Text('Turn on')),
+        subtitle: Text('Blocking needs the Accessibility permission.', style: TextStyle(color: c.onErrorContainer)),
+        trailing: FilledButton(onPressed: () => showAccessibilityDisclosure(context), child: const Text('Turn on')),
       ),
     );
   }

@@ -12,3 +12,5 @@
 key.properties
 local.properties
 .env
+/android-signing/
+/release/

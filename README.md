@@ -27,6 +27,10 @@ How a section is blocked on Android: FocusGuard taps the app's own Home tab (Ree
 
 Store assets (Google Play icon and feature graphic) are in `docs/store/`; `python3 tools/make_icons.py` regenerates them and the Android/iOS app icons.
 
+## Publish to Google Play
+
+See [docs/play-store/PUBLISHING.md](docs/play-store/PUBLISHING.md): signed bundle, store assets, listing text, privacy policy, Accessibility declaration answers and a checklist.
+
 ## Run it
 
 ```bash

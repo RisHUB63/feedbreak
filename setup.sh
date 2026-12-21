@@ -11,6 +11,7 @@ command -v flutter >/dev/null || { echo "Install Flutter first: https://docs.flu
 [ -d app/ios ] || (cd app && flutter create --org com.focusguard --project-name focusguard --platforms=ios .)
 rm -f app/test/widget_test.dart
 cp -R src/. app/
+python3 tools/patch_android_signing.py app/android/app/build.gradle.kts
 
 if [ "$(uname)" = Darwin ] && [ -d app/ios ]; then
   GEM_HOME="$(ruby -e 'print Gem.user_dir')" ruby -I"$(ruby -e 'print Gem.user_dir')" app/ios/add_ios_targets.rb app/ios
