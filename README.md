@@ -21,11 +21,11 @@ How a section is blocked on Android: Feedbreak taps the app's own Home tab (Reel
 
 ## Screenshots
 
-| iPhone |
-|---|
-| <img src="docs/screenshots/5-ios-home.png" width="200"> |
+| Home | Focus session | Schedule | Permission | Lock | Blocked | iPhone |
+|---|---|---|---|---|---|---|
+| <img src="docs/store/phone-1-home.png" width="130"> | <img src="docs/store/phone-2-focus-session.png" width="130"> | <img src="docs/store/phone-3-schedule.png" width="130"> | <img src="docs/store/phone-4-permission.png" width="130"> | <img src="docs/store/phone-5-lock.png" width="130"> | <img src="docs/store/phone-6-blocked.png" width="130"> | <img src="docs/screenshots/5-ios-home.png" width="130"> |
 
-Android screenshots are being retaken after the rename to Feedbreak (see `docs/play-store/PUBLISHING.md`). Store assets (Google Play icon and feature graphic) are in `docs/store/`; `python3 tools/make_icons.py` regenerates them and the Android/iOS app icons.
+Android screenshots are real captures from a phone, already cropped to Google Play's size (1080x2160). Store assets (icon, feature graphic) are also in `docs/store/`; `python3 tools/make_icons.py` regenerates them and the app icons.
 
 ## Publish to Google Play
 

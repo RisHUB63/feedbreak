@@ -16,7 +16,7 @@ Everything the repo can prepare is done; the steps marked 👤 must be done by y
 | Upload key + passwords | `android-signing/` (git-ignored). **Back it up outside this machine.** With Play App Signing a lost upload key can be reset via Play support, but don't rely on it. |
 | App icon 512×512 | `docs/store/icon-512.png` |
 | Feature graphic 1024×500 | `docs/store/feature-graphic.png` |
-| Phone screenshots (1080×2160) | **to retake** (the old ones showed the previous name): capture 1080×2376 screenshots into `docs/screenshots/1-onboarding.png`, `2-home.png`, `3-lock.png`, `4-block-screen.png`, then run `python3 tools/make_store_screenshots.py` |
+| Phone screenshots (1080×2160, 7 real captures) | `docs/store/phone-1-home.png` … `phone-7-welcome.png` |
 | Privacy policy page | `docs/privacy.html` (needs a public URL, see step 3) |
 
 ## 2. Google Play developer account 👤

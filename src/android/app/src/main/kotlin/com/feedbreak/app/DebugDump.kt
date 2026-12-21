@@ -29,6 +29,7 @@ object DebugDump {
                 if (i.hasExtra("pause")) { paused = i.getBooleanExtra("pause", false); return }
                 // Test hooks (debug builds only): set blocks / short focus or lock.
                 val store = Store(service)
+                if (i.hasExtra("reset_onboarding")) { store.prefs.edit().putBoolean("onboarded", false).apply(); return }
                 i.getStringExtra("blocks")?.let { store.saveBlocks(it); return }
                 if (i.hasExtra("focus_ms")) { store.focus.stop(); store.focus.start(i.getLongExtra("focus_ms", 0)); return }
                 if (i.hasExtra("lock_ms")) { store.lock.stop(); store.lock.start(i.getLongExtra("lock_ms", 0)); return }
