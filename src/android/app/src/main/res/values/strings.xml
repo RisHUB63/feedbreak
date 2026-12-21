@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">FocusGuard checks which app and screen is in front so it can block the apps and sections (like Reels) you chose. It does not read or store your content, and nothing leaves your device.</string>
+</resources>
