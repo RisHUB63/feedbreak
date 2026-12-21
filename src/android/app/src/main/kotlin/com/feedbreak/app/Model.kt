@@ -1,4 +1,4 @@
-package com.feedlull.app
+package com.feedbreak.app
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -113,7 +113,7 @@ class TimedState(private val ctx: Context, private val prefs: SharedPreferences,
 
 class Store(ctx: Context) {
     private val app = ctx.applicationContext
-    val prefs: SharedPreferences = app.getSharedPreferences("feedlull", Context.MODE_PRIVATE)
+    val prefs: SharedPreferences = app.getSharedPreferences("feedbreak", Context.MODE_PRIVATE)
     val focus = TimedState(app, prefs, "focus")
     val lock = TimedState(app, prefs, "lock")
 

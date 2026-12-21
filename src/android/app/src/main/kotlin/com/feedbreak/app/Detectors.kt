@@ -1,4 +1,4 @@
-package com.feedlull.app
+package com.feedbreak.app
 
 import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
@@ -8,7 +8,7 @@ sealed class Escape {
     /** Tap a view (e.g. the app's own Home tab) and stay in the app. */
     data class Tap(val node: AccessibilityNodeInfo) : Escape()
     object Back : Escape()
-    /** Leave the app: phone home screen + Feedlull block screen. */
+    /** Leave the app: phone home screen + Feedbreak block screen. */
     object Leave : Escape()
 }
 

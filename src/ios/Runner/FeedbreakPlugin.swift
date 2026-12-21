@@ -3,11 +3,11 @@ import Flutter
 import SwiftUI
 import UIKit
 
-/// Implements the same "feedlull/native" channel as Android's MainActivity.
-final class FeedlullPlugin: NSObject, FlutterPlugin {
+/// Implements the same "feedbreak/native" channel as Android's MainActivity.
+final class FeedbreakPlugin: NSObject, FlutterPlugin {
     static func register(with registrar: FlutterPluginRegistrar) {
-        let channel = FlutterMethodChannel(name: "feedlull/native", binaryMessenger: registrar.messenger())
-        registrar.addMethodCallDelegate(FeedlullPlugin(), channel: channel)
+        let channel = FlutterMethodChannel(name: "feedbreak/native", binaryMessenger: registrar.messenger())
+        registrar.addMethodCallDelegate(FeedbreakPlugin(), channel: channel)
     }
 
     func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {

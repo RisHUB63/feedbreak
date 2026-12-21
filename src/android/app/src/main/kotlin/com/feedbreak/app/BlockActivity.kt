@@ -1,4 +1,4 @@
-package com.feedlull.app
+package com.feedbreak.app
 
 import android.app.Activity
 import android.content.Intent

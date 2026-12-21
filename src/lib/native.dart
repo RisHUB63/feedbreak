@@ -13,7 +13,7 @@ class InstalledApp {
 /// Bridge to the platform side: Kotlin (MainActivity) or Swift (AppDelegate).
 /// All state lives natively so the blocker works while the UI is closed.
 class Native {
-  static const _ch = MethodChannel('feedlull/native');
+  static const _ch = MethodChannel('feedbreak/native');
 
   static Future<AppState> state() async {
     final s = await _ch.invokeMethod<String>('getState') ?? '{}';

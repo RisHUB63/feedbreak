@@ -1,4 +1,4 @@
-# Adds Feedlull's native Screen Time code and the FocusMonitor
+# Adds Feedbreak's native Screen Time code and the FocusMonitor
 # (DeviceActivity monitor) extension to the Flutter-generated Xcode project.
 # Safe to run more than once. Usage: ruby add_ios_targets.rb <path/to/ios>
 require 'xcodeproj'
@@ -6,7 +6,7 @@ require 'xcodeproj'
 ios = ARGV[0] || 'ios'
 project = Xcodeproj::Project.open(File.join(ios, 'Runner.xcodeproj'))
 runner = project.targets.find { |t| t.name == 'Runner' }
-bundle_id = 'com.feedlull.app'
+bundle_id = 'com.feedbreak.app'
 
 runner_group = project.main_group['Runner']
 def add_file(group, path)
@@ -14,7 +14,7 @@ def add_file(group, path)
 end
 
 # 1. Native sources in the Runner target
-%w[FeedlullPlugin.swift ScreenTimeCore.swift].each do |name|
+%w[FeedbreakPlugin.swift ScreenTimeCore.swift].each do |name|
   ref = add_file(runner_group, name)
   runner.add_file_references([ref]) unless runner.source_build_phase.files_references.include?(ref)
 end
@@ -70,4 +70,4 @@ end
 
 
 project.save
-puts 'Feedlull iOS targets ready'
+puts 'Feedbreak iOS targets ready'

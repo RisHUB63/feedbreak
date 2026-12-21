@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates Feedlull's app icons and store graphics (needs Pillow).
+"""Generates Feedbreak's app icons and store graphics (needs Pillow).
 
     python3 tools/make_icons.py
 
@@ -94,7 +94,7 @@ save(icon(512), "docs/store/icon-512.png")
 fg = Image.new("RGB", (1024, 500), BG)
 fg.paste(icon(300, rounded=True), (70, 100), icon(300, rounded=True))
 d = ImageDraw.Draw(fg)
-d.text((420, 150), "Feedlull", font=font(84, True), fill=(255, 255, 255))
+d.text((420, 150), "Feedbreak", font=font(84, True), fill=(255, 255, 255))
 d.text((422, 262), "Block the scroll. Keep the app.", font=font(38), fill=TEAL)
 d.text((422, 320), "Reels · Shorts · DMs · whole apps", font=font(28), fill=(160, 170, 178))
 save(fg, "docs/store/feature-graphic.png")

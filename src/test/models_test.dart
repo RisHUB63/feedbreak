@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:feedlull/models.dart';
+import 'package:feedbreak/models.dart';
 
 void main() {
   test('Block JSON round-trips', () {

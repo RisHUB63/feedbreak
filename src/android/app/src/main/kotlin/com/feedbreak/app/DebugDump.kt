@@ -1,4 +1,4 @@
-package com.feedlull.app
+package com.feedbreak.app
 
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
@@ -12,7 +12,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import java.io.File
 
 /**
- * Debug builds only. `adb shell am broadcast -a com.feedlull.DUMP` writes the
+ * Debug builds only. `adb shell am broadcast -a com.feedbreak.DUMP` writes the
  * structure of the screen in front (ids, labels, flags, bounds; never on-screen
  * text) to files/dump.txt. Used to tune the section detectors.
  */
@@ -43,7 +43,7 @@ object DebugDump {
             }
         }
         receiver = r
-        val f = IntentFilter("com.feedlull.DUMP")
+        val f = IntentFilter("com.feedbreak.DUMP")
         if (Build.VERSION.SDK_INT >= 33) service.registerReceiver(r, f, Context.RECEIVER_EXPORTED)
         else service.registerReceiver(r, f)
     }

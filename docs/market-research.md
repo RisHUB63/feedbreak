@@ -1,4 +1,4 @@
-# Feedlull — market research (Dec 2026)
+# Feedbreak — market research (Dec 2026)
 
 ## Who we compete with
 
@@ -22,9 +22,9 @@ Sources: applass.com, dam-it.io, fluidfriction.app, stilltabs.com comparisons (N
 4. **Privacy.** "Reads nothing, sends nothing" is a selling point because the Accessibility permission is scary.
 5. **No ads / no paywall on the core.**
 
-## Feedlull positioning
-*One screen, one toggle per distraction.* Instagram (App · Reels · Explore · DMs), YouTube (App · Shorts), Facebook (App · Feed · Reels), plus any other app. Each block runs **Always**, on a **Schedule**, or only during a **Focus session**. A **Lock** freezes everything for a chosen time, including Settings pages that could disable Feedlull. On-device only, no account.
+## Feedbreak positioning
+*One screen, one toggle per distraction.* Instagram (App · Reels · Explore · DMs), YouTube (App · Shorts), Facebook (App · Feed · Reels), plus any other app. Each block runs **Always**, on a **Schedule**, or only during a **Focus session**. A **Lock** freezes everything for a chosen time, including Settings pages that could disable Feedbreak. On-device only, no account.
 
 ## Platform reality
 - **Android:** an Accessibility Service can see which screen of another app is open, so section blocking (Reels, Shorts, DMs) is possible. We filter events to the chosen apps only, to keep battery use near zero.
-- **iOS:** Apple's Screen Time API (FamilyControls / ManagedSettings) can shield **whole apps** and web domains, but cannot see inside other apps. Reels/Shorts/DMs blocking inside the real apps is not possible on iOS; competitors work around it with their own filtered browser. Feedlull on iOS: whole-app blocking, focus sessions and lock.
+- **iOS:** Apple's Screen Time API (FamilyControls / ManagedSettings) can shield **whole apps** and web domains, but cannot see inside other apps. Reels/Shorts/DMs blocking inside the real apps is not possible on iOS; competitors work around it with their own filtered browser. Feedbreak on iOS: whole-app blocking, focus sessions and lock.

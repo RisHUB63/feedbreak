@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="Feedlull"
+        android:label="Feedbreak"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 
@@ -33,7 +33,7 @@
         <service
             android:name=".BlockerService"
             android:exported="false"
-            android:label="Feedlull"
+            android:label="Feedbreak"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />

@@ -8,7 +8,7 @@ import 'ui/home.dart';
 import 'ui/locked_view.dart';
 import 'ui/onboarding.dart';
 
-void main() => runApp(const FeedlullApp());
+void main() => runApp(const FeedbreakApp());
 
 const seed = Color(0xFF0D9488); // teal
 
@@ -30,12 +30,12 @@ ThemeData _theme(Brightness b) {
   );
 }
 
-class FeedlullApp extends StatelessWidget {
-  const FeedlullApp({super.key});
+class FeedbreakApp extends StatelessWidget {
+  const FeedbreakApp({super.key});
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Feedlull',
+        title: 'Feedbreak',
         debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),
